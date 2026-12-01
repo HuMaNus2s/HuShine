@@ -23,6 +23,7 @@ function LanguageMenuItem({ lang, isActive, onSelect }: LanguageMenuItemProps) {
     <button
       onClick={() => onSelect(lang)}
       className="grid grid-cols-[auto_1fr_auto] rounded-xl p-1 text-left hover:bg-component-button light:hover:bg-component-button-light gap-3 mb-0.5"
+      lang={lang.code}
     >
       <div
         className={`flex p-2 justify-center content-center rounded-xl font-normal text-sm ${
@@ -127,7 +128,7 @@ export function MobileLanguageButton({ isOpen, onToggle, currentLang, onLanguage
       {renderLanguageMenu && (
         <nav
           onAnimationEnd={() => !isOpen && setRenderLanguageMenu(false)}
-          className={`absolute right-0 top-full z-50 mt-5 w-[200px] p-1.5 text-xs flex flex-col rounded-2xl border border-b-component bg-component light:border-b-component-light bg-component light:bg-component-light shadow-[0_4px_4px_0_rgb(0_0_0/0.25)] text-base 
+          className={`absolute right-0 top-full z-50 mt-5 w-[160px] sm:w-[200px] p-1.5 text-xs flex flex-col rounded-2xl border border-b-component bg-component light:border-b-component-light bg-component light:bg-component-light shadow-[0_4px_4px_0_rgb(0_0_0/0.25)] text-base 
             ${isOpen ? "animate-open-menu origin-top-right" : "animate-close-menu origin-top-right"}`}
         >
           <h1 className="uppercase mb-0.5 p-1.5 font-semibold">Язык сайта</h1>

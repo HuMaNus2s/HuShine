@@ -26,7 +26,13 @@ const toggleHeaderMenu = ({ id, openMenu, setOpenMenu }: ToggleMenuParams): void
 export default function Header() {
   const [openMenu, setOpenMenu] = useState<HeaderMenuId | null>(null);
   const [renderMenu, setRenderMenu] = useState(false);
-  const [currentLang, setCurrentLang] = useState<Language>(languages[0]);
+  const [currentLang, setCurrentLang] = useState<Language>(() => {
+    const saved = typeof window !== "undefined" ? localStorage.getItem("language") : null;
+    if (saved && languages.some(t => t.code === saved)) {
+      return languages.find(t => t.code === saved)!;
+    }
+    return languages[0];
+  });
   const [currentTheme, setCurrentTheme] = useState<Theme>(() => {
     const saved = typeof window !== "undefined" ? localStorage.getItem("theme") : null;
     if (saved && themes.some(t => t.code === saved)) {
@@ -53,16 +59,34 @@ export default function Header() {
     return () => media.removeEventListener("change", apply);
   }, [currentTheme]);
 
+  useEffect(() => {
+    const apply = () => {
+      localStorage.setItem("language", currentLang.code);
+      document.documentElement.lang = currentLang.code;
+    };
+    apply();
+  }, [currentLang]);
+
+  useEffect(() => {
+    if (openMenu === null) return;
+
+    const handleClickOutside = () => {
+      setOpenMenu(null);
+    };
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, [openMenu]);
+
   const toggle = (id: HeaderMenuId): void => {
     toggleHeaderMenu({ id, openMenu, setOpenMenu });
   };
 
   return (
-    <header className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center md:gap-3 px-4 py-6 md:grid-cols-8 md:gap-x-6">
-      <div className="min-w-0 col-start-1  md:col-start-2 lg:col-start-3 row-start-1 md:col-span-5 max-w-[880px]">
+    <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center md:gap-3 py-6 lg:grid-cols-7 md:grid-cols-8 md:gap-x-6">
+      <div className="flex min-w-0 col-start-1 content-center w-auto md:col-start-2 lg:col-start-3 row-start-1 md:col-span-5 max-w-[880px]">
         <div className="relative grid w-full grid-cols-[1fr_auto_auto_auto] items-center rounded-2xl border border-b-component bg-component light:bg-component-light px-2 py-2 font-normal shadow-[0_4px_4px_0_rgb(0_0_0/0.25)]">
           <div className="col-start-1 row-start-1 flex items-center gap-4 justify-self-start">
-            <img src={logoIcon} alt="HuShine logo" className="h-12 w-12 rounded-xl" />
+            <img src={logoIcon} alt="HuShine logo" className="hidden 2xs:block h-12 w-12 rounded-xl" />
             <h1 className="text-xl pr-3">{projectName}</h1>
           </div>
 
@@ -76,7 +100,7 @@ export default function Header() {
             ))}
           </nav>
           
-          <div className="col-start-3 row-start-1 flex justify-self-end md:hidden">
+          <div className="col-start-2 2xs:col-start-3 row-start-1 flex justify-self-end md:hidden">
             <MobileLanguageButton
               isOpen={openMenu === "language"}
               onToggle={() => toggle("language")}
@@ -122,7 +146,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="hidden md:flex items-center justify-end gap-4 md:col-span-2 md:col-start-7 row-start-1 col-start-2">
+      <div className="hidden md:flex items-center justify-end gap-4 md:col-span-2 md:col-start-8 row-start-1 col-start-1">
         <LanguageButton
           isOpen={openMenu === "language"}
           onToggle={() => toggle("language")}

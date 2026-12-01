@@ -135,7 +135,7 @@ export function MobileThemeButton({ isOpen, onToggle, currentTheme, onThemeChang
       {renderThemeMenu && (
         <nav
           onAnimationEnd={() => !isOpen && setRenderThemeMenu(false)}
-          className={`absolute right-0 top-full z-50 mt-5 w-[250px] p-1.5 text-xs flex flex-col rounded-2xl border border-b-component light:border-b-component-light bg-component light:bg-component-light shadow-[0_4px_4px_0_rgb(0_0_0/0.25)]
+          className={`absolute right-0 top-full z-50 mt-5 w-[224px] sm:w-[250px] p-1.5 text-xs flex flex-col rounded-2xl border border-b-component light:border-b-component-light bg-component light:bg-component-light shadow-[0_4px_4px_0_rgb(0_0_0/0.25)]
             ${isOpen ? "animate-open-menu origin-top" : "animate-close-menu origin-top"}`}
         >
           <h1 className="uppercase mb-0.5 p-1.5 font-semibold">Тема оформления</h1>

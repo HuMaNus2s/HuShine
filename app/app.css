@@ -6,6 +6,10 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
   "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   
+  --breakpoint-xs: 30rem; /* 480px */
+  --breakpoint-2xs: 20rem; /* 320px */
+  --breakpoint-3xs: 10rem; /* 160px */
+
   --color-dark: #171717;
   --color-component: #ffffff03;
   --color-component-button: #c2c2c20d;    /* c2c2c2 0.05% */
