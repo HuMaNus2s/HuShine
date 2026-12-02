@@ -3,14 +3,6 @@ import logoIcon from "~/src/HuShine.webp";
 import { LanguageButton, MobileLanguageButton, type Language, languages } from "./languageButton";
 import { ThemeButton, MobileThemeButton, type Theme, themes } from "./themeButton";
 
-const links = [
-  { href: "/", label: "Контакты" },
-  { href: "/", label: "Проекты" },
-  { href: "/", label: "Об авторе" },
-];
-
-const projectName = "HuShine";
-
 export type HeaderMenuId = "language" | "theme" | "burger";
 
 interface ToggleMenuParams {
@@ -23,7 +15,17 @@ const toggleHeaderMenu = ({ id, openMenu, setOpenMenu }: ToggleMenuParams): void
   setOpenMenu(openMenu === id ? null : id);
 };
 
-export default function Header() {
+export interface HeaderLink {
+  href: string;
+  label: string;
+}
+
+interface HeaderProps {
+  projectName: string;
+  links: readonly HeaderLink[];
+}
+
+export default function Header({ projectName, links } : HeaderProps) {
   const [openMenu, setOpenMenu] = useState<HeaderMenuId | null>(null);
   const [renderMenu, setRenderMenu] = useState(false);
   const [currentLang, setCurrentLang] = useState<Language>(() => {
@@ -82,8 +84,8 @@ export default function Header() {
   };
 
   return (
-    <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center md:gap-3 py-6 lg:grid-cols-7 md:grid-cols-8 md:gap-x-6">
-      <div className="flex min-w-0 col-start-1 content-center w-auto md:col-start-2 lg:col-start-3 row-start-1 md:col-span-5 max-w-[880px]">
+    <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center md:gap-4 py-6 lg:grid-cols-12 md:grid-cols-12">
+      <div className="flex min-w-0 content-center w-auto lg:col-start-4 md:col-start-2 row-start-1 lg:col-span-6 md:col-span-8 max-w-[880px]">
         <div className="relative grid w-full grid-cols-[1fr_auto_auto_auto] items-center rounded-2xl border border-b-component bg-component light:bg-component-light px-2 py-2 font-normal shadow-[0_4px_4px_0_rgb(0_0_0/0.25)]">
           <div className="col-start-1 row-start-1 flex items-center gap-4 justify-self-start">
             <img src={logoIcon} alt="HuShine logo" className="hidden 2xs:block h-12 w-12 rounded-xl" />
@@ -146,7 +148,7 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="hidden md:flex items-center justify-end gap-4 md:col-span-2 md:col-start-8 row-start-1 col-start-1">
+      <div className="hidden md:flex items-center justify-end gap-4 md:col-span-2 md:col-start-11 row-start-1 col-start-1">
         <LanguageButton
           isOpen={openMenu === "language"}
           onToggle={() => toggle("language")}
